@@ -142,9 +142,19 @@ export default function ContactPage() {
 
   const contactCards = [
     {
+      icon: Phone,
+      label: "Call Us",
+      value: company.phone,
+      href: company.phoneHref,
+      description: `Sun–Thu & Sat, 7 AM – 5 PM (KSA). Local: ${company.phoneLocal}`,
+      encoded: false,
+    },
+    {
       icon: Mail,
       label: "Email Us",
-      value: company.emailEncoded,
+      // <wbr/> after the @ lets the long address wrap cleanly at the
+      // word boundary instead of breaking mid-word in the narrow card
+      value: company.emailEncoded.replace("&#64;", "&#64;<wbr/>"),
       href: "#",
       description: "We respond within one business day.",
       encoded: true,
@@ -156,6 +166,7 @@ export default function ContactPage() {
       href: company.websiteUrl,
       description: "Visit our website for full service details and project portfolios.",
       encoded: false,
+      small: true,
     },
     {
       icon: MapPin,
@@ -203,7 +214,7 @@ export default function ContactPage() {
       {/* Contact method cards — creative 3-column layout */}
       <section className="relative py-16 md:py-20 bg-background">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactCards.map((card, i) => {
               const Icon = card.icon;
               return (
@@ -230,9 +241,9 @@ export default function ContactPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       {card.label}
                     </h3>
-                    <p className="text-lg font-extrabold text-foreground group-hover:text-accent transition-colors break-words">
+                    <p className={`${card.small ? "text-base" : "text-lg"} font-extrabold text-foreground group-hover:text-accent transition-colors break-words`}>
                       {card.encoded ? (
-                        <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
+                        <span dangerouslySetInnerHTML={{ __html: card.value }} />
                       ) : (
                         card.value
                       )}
@@ -732,6 +743,13 @@ export default function ContactPage() {
                 <p className="mt-3 text-xs text-muted-foreground/80 font-mono">
                   Plus Code: 2JCR+VW3 Al Jubail
                 </p>
+                <a
+                  href={company.phoneHref}
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-foreground hover:text-accent transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-accent" /> {company.phone}
+                </a>
+                <br />
                 <a
                   href={company.googleBusiness.url}
                   target="_blank"

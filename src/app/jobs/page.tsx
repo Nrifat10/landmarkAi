@@ -32,7 +32,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { jobCategories } from "@/lib/data";
+import { jobCategories, company } from "@/lib/data";
 import { jobs } from "@/lib/jobs-data";
 import { siteImages } from "@/lib/images";
 import { cn } from "@/lib/utils";
@@ -595,12 +595,16 @@ function JobApplicationForm({ jobTitle, onClose }: { jobTitle: string; onClose: 
 
               <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <MailCheck className="h-3.5 w-3.5 text-accent" /> info&#64;landmarkgulf.com
+                  <MailCheck className="h-3.5 w-3.5 text-accent" />{" "}
+                  <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
                 </span>
                 <span className="hidden sm:inline text-muted-foreground/40">•</span>
-                <span className="flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-accent" /> HR team, Al Jubail
-                </span>
+                <a
+                  href={company.phoneHref}
+                  className="flex items-center gap-1.5 hover:text-accent transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 text-accent" /> {company.phone}
+                </a>
               </div>
 
               <Button onClick={onClose} className="mt-5 w-full bg-accent text-accent-foreground hover:bg-accent/90 font-bold h-11">

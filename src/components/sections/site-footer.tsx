@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Globe, MapPin, ArrowUp, Star } from "lucide-react";
+import { Mail, Globe, MapPin, ArrowUp, Star, Phone } from "lucide-react";
 import { company, services, navLinks } from "@/lib/data";
 
 export function SiteFooter() {
@@ -112,6 +112,15 @@ export function SiteFooter() {
               Contact
             </h3>
             <ul className="mt-4 space-y-3">
+              <li>
+                <a
+                  href={company.phoneHref}
+                  className="flex items-start gap-2.5 text-sm text-primary-foreground/75 hover:text-accent transition-colors"
+                >
+                  <Phone className="h-4 w-4 mt-0.5 text-accent shrink-0" />
+                  <span>{company.phone}</span>
+                </a>
+              </li>
               <li>
                 <a
                   href="#"

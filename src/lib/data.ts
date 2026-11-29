@@ -19,6 +19,10 @@ export const company = {
   // Email split into parts for JS-based assembly
   emailUser: "contacts",
   emailDomain: "landmarkintergulf.com",
+  // Telephone — Eastern Province landline (013 = Dammam/Jubail area code)
+  phone: "+966 13 358 6853",
+  phoneLocal: "013 358 6853",
+  phoneHref: "tel:+966133586853",
   country: "Kingdom of Saudi Arabia",
   region: "Saudi Arabia & the Gulf Region",
   ceo: "Kazi Nazmul",

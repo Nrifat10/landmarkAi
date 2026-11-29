@@ -95,6 +95,14 @@ const jsonLdOrganization = {
   description: siteSeo.description,
   foundingDate: "2017",
   founder: { "@type": "Person", name: company.ceo },
+  telephone: "+966133586853",
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+966133586853",
+    contactType: "customer service",
+    areaServed: "SA",
+    availableLanguage: ["English", "Arabic", "Bengali", "Hindi", "Urdu"],
+  },
   address: {
     "@type": "PostalAddress",
     addressCountry: "SA",
@@ -146,6 +154,7 @@ const jsonLdLocalBusiness = {
   name: company.name,
   alternateName: "Landmark Inter Gulf Co. L.L.C",
   description: siteSeo.description,
+  telephone: "+966133586853",
   url: "https://www.landmarkgulf.com",
   image: "https://www.landmarkgulf.com/og-image.jpg",
   logo: "https://www.landmarkgulf.com/landmark-logo-light.png",
