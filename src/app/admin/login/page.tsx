@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isAuthenticated } from "@/lib/admin-auth";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { AdminLoginForm } from "./login-form";
 
 export const metadata: Metadata = {
@@ -52,9 +53,7 @@ export default async function AdminLoginPage() {
               Authorized HR personnel only. All access attempts are logged.
               <br />
               Need access? Email{" "}
-              <a href="mailto:info@landmarkgulf.com" className="text-amber-600 dark:text-amber-400 font-semibold hover:underline">
-                info@landmarkgulf.com
-              </a>
+              <ObfuscatedEmail className="text-amber-600 dark:text-amber-400 font-semibold hover:underline" />
             </p>
           </div>
         </div>

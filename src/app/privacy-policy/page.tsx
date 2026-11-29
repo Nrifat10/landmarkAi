@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/page-hero";
 import { company } from "@/lib/data";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Mail, MapPin, Globe, ShieldCheck, FileText, Database, Lock, UserCheck, Clock, RefreshCw } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -285,9 +286,7 @@ export default function PrivacyPolicy() {
                   Depending on your jurisdiction (including under GDPR, Saudi Personal Data Protection Law (PDPL), or
                   other applicable regulations), you may have the following rights regarding your personal data. To
                   exercise any of these rights, email us at{" "}
-                  <a href={`mailto:${company.emailUser}@${company.emailDomain}`} className="text-accent font-semibold hover:underline">
-                    <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
-                  </a>.
+                  <ObfuscatedEmail className="text-accent font-semibold hover:underline" />.
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {rightsItems.map((right) => (
@@ -389,9 +388,7 @@ export default function PrivacyPolicy() {
                     <p className="flex items-center gap-3 text-foreground">
                       <Mail className="h-4 w-4 text-accent shrink-0" />
                       <span className="font-semibold">Email:</span>
-                      <a href={`mailto:${company.emailUser}@${company.emailDomain}`} className="text-accent hover:underline">
-                        <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
-                      </a>
+                      <ObfuscatedEmail className="text-accent hover:underline" />
                     </p>
                     <p className="flex items-center gap-3 text-foreground">
                       <Globe className="h-4 w-4 text-accent shrink-0" />

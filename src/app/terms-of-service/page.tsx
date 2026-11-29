@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/page-hero";
 import { company } from "@/lib/data";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Mail, MapPin, Globe, FileText, Briefcase, AlertTriangle, Scale, RefreshCw, ShieldAlert, Copyright } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -265,9 +266,7 @@ export default function TermsOfService() {
                   free of errors. Service descriptions, project references, salary ranges, certifications required,
                   and availability of positions may change without notice. For the most current and binding
                   information about any service or position, contact us directly at{" "}
-                  <a href={`mailto:${company.emailUser}@${company.emailDomain}`} className="text-accent font-semibold hover:underline">
-                    <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
-                  </a>.
+                  <ObfuscatedEmail className="text-accent font-semibold hover:underline" />.
                 </p>
               </section>
 
@@ -380,9 +379,7 @@ export default function TermsOfService() {
                     <p className="flex items-center gap-3 text-foreground">
                       <FileText className="h-4 w-4 text-accent shrink-0" />
                       <span className="font-semibold">Legal enquiries:</span>
-                      <a href={`mailto:${company.emailUser}@${company.emailDomain}?subject=Terms of Service enquiry`} className="text-accent hover:underline">
-                        <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
-                      </a>
+                      <ObfuscatedEmail subject="Terms of Service enquiry" className="text-accent hover:underline" />
                     </p>
                     <p className="flex items-center gap-3 text-foreground">
                       <Globe className="h-4 w-4 text-accent shrink-0" />

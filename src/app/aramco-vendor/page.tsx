@@ -21,8 +21,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { CertificationMarquee } from "@/components/sections/home-sections";
-import { aramcoVendor, company } from "@/lib/data";
+import { aramcoVendor } from "@/lib/data";
 import { siteImages } from "@/lib/images";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -284,9 +285,7 @@ export default function AramcoVendorPage() {
                     </p>
                     <p className="text-primary-foreground/80">
                       Email:{" "}
-                      <span className="font-semibold text-primary-foreground">
-                        info@landmarkgulf.com
-                      </span>
+                      <ObfuscatedEmail className="font-semibold text-primary-foreground hover:text-accent transition-colors" />
                     </p>
                   </div>
                 </div>

@@ -116,7 +116,7 @@ export default function ContactPage() {
         (e.target as HTMLFormElement).reset();
       } else {
         // Surface the actual API error message to the user
-        const errorMessage = result.message || "Please try again later or email us at info@landmarkgulf.com";
+        const errorMessage = result.message || "Please try again later, or use the form below to reach us.";
         toast({
           title: "Submission failed",
           description: errorMessage,
@@ -134,7 +134,7 @@ export default function ContactPage() {
       console.error("[contact form] Network/parse error:", error);
       toast({
         title: "Network error",
-        description: "Please check your internet and try again. If the problem persists, email us at info@landmarkgulf.com",
+        description: "Please check your internet and try again. If the problem persists, please retry or use the form below.",
         variant: "destructive",
       });
     }
@@ -145,7 +145,7 @@ export default function ContactPage() {
       icon: Mail,
       label: "Email Us",
       value: company.emailEncoded,
-      href: `mailto:${company.emailUser}@${company.emailDomain}`,
+      href: "#",
       description: "We respond within one business day.",
       encoded: true,
     },
@@ -210,6 +210,10 @@ export default function ContactPage() {
                 <motion.a
                   key={card.label}
                   href={card.href}
+                  onClick={card.encoded ? (e) => {
+                    e.preventDefault();
+                    window.location.href = `mailto:${company.emailUser}@${company.emailDomain}`;
+                  } : undefined}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}

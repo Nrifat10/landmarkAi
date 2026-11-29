@@ -492,7 +492,7 @@ function JobApplicationForm({ jobTitle, onClose }: { jobTitle: string; onClose: 
       console.error("[jobs form] Network/parse error:", error);
       toast({
         title: "Network error",
-        description: "Please check your internet connection and try again. If the problem persists, email us at info@landmarkgulf.com",
+        description: "Please check your internet connection and try again. If the problem persists, please use our contact form.",
         variant: "destructive",
       });
     }

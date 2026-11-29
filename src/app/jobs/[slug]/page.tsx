@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { jobs, getJobBySlug, getRelatedJobs } from "@/lib/jobs-data";
 import { company, siteOgImage } from "@/lib/data";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 
 interface JobPageProps {
   params: Promise<{ slug: string }>;
@@ -236,13 +237,13 @@ export default async function JobDetailPage({ params }: JobPageProps) {
               Apply Now
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12" strokeLinecap="round" /><polyline points="12 5 19 12 12 19" strokeLinejoin="round" strokeLinecap="round" /></svg>
             </Link>
-            <a
-              href={`mailto:${company.emailUser}@${company.emailDomain}?subject=Enquiry about ${encodeURIComponent(job.title)} position (Ref: LM-${job.slug.toUpperCase().slice(0, 12)})`}
+            <ObfuscatedEmail
+              subject={`Enquiry about ${encodeURIComponent(job.title)} position (Ref: LM-${job.slug.toUpperCase().slice(0, 12)})`}
               className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 transition-colors px-5 py-3 text-sm font-semibold"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><polyline points="22,6 12,13 2,6" strokeLinejoin="round" strokeLinecap="round" /></svg>
               Enquire
-            </a>
+            </ObfuscatedEmail>
             <button
               type="button"
               data-share-btn
@@ -451,12 +452,10 @@ export default async function JobDetailPage({ params }: JobPageProps) {
                   <p className="text-xs text-muted-foreground leading-relaxed mb-3">
                     Email our HR team for queries about this role, qualifications, or visa requirements.
                   </p>
-                  <a
-                    href={`mailto:${company.emailUser}@${company.emailDomain}?subject=Enquiry about ${encodeURIComponent(job.title)} position`}
+                  <ObfuscatedEmail
+                    subject={`Enquiry about ${encodeURIComponent(job.title)} position`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
-                  >
-                    <span dangerouslySetInnerHTML={{ __html: company.emailEncoded }} />
-                  </a>
+                  />
                 </div>
 
                 {/* Similar jobs card */}

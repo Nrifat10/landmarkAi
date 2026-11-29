@@ -308,7 +308,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("[submit] API error:", error);
     return NextResponse.json(
-      { success: false, message: "Server error. Please try again later or email us at info@landmarkgulf.com" },
+      { success: false, message: "Server error. Please try again later." },
       { status: 500, headers: { "X-Robots-Tag": "noindex, nofollow" } }
     );
   }
