@@ -13,12 +13,12 @@ export const company = {
   websiteUrl: "https://www.landmarkgulf.com",
   // Email obfuscated — bots can't scrape this; JS decodes at runtime
   // Email kept encoded only — no plain text for bots to scrape
-  email: `${"info"}@${"landmarkgulf"}.com`,
+  email: `${"contacts"}@${"landmarkintergulf"}.com`,
   // Encoded email for HTML rendering (prevents scraping)
-  emailEncoded: "&#105;&#110;&#102;&#111;&#64;&#108;&#97;&#110;&#100;&#109;&#97;&#114;&#107;&#103;&#117;&#108;&#102;&#46;&#99;&#111;&#109;",
+  emailEncoded: "&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#115;&#64;&#108;&#97;&#110;&#100;&#109;&#97;&#114;&#107;&#105;&#110;&#116;&#101;&#114;&#103;&#117;&#108;&#102;&#46;&#99;&#111;&#109;",
   // Email split into parts for JS-based assembly
-  emailUser: "info",
-  emailDomain: "landmarkgulf.com",
+  emailUser: "contacts",
+  emailDomain: "landmarkintergulf.com",
   country: "Kingdom of Saudi Arabia",
   region: "Saudi Arabia & the Gulf Region",
   ceo: "Kazi Nazmul",

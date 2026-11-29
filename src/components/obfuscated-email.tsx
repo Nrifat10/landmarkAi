@@ -15,7 +15,7 @@ interface ObfuscatedEmailProps {
  *
  * Anti-scrape design:
  *  - Visible text is rendered through HTML entities (company.emailEncoded),
- *    so the raw "info@landmarkgulf.com" string never appears in the DOM text.
+ *    so the raw "contacts@landmarkintergulf.com" string never appears in the DOM text.
  *  - The href is "#" (not a mailto:), and the real mailto URL is assembled
  *    at click time in JS — so harvesters that scrape href attributes find
  *    nothing. Matches the pattern already used in the site footer.
