@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         destination: "/services/industrial",
         permanent: true,
       },
+      // Jobs section was removed from the public site.
+      // Old /jobs and /jobs/[slug] URLs 301-redirect to home so:
+      //   - visitors don't hit a 404
+      //   - Google drops them from the index (301 = permanently moved)
+      { source: "/jobs", destination: "/", permanent: true },
+      { source: "/jobs/:slug", destination: "/", permanent: true },
     ];
   },
   images: {
